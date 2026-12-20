@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mishra Business Intelligence | Executive Dashboard</title>
+<style>
+:root{--navy:#102744;--navy2:#17395f;--blue:#2f6fed;--bg:#f3f6fb;--card:#fff;--text:#172b45;--muted:#718096;--line:#e6edf5;--green:#15966a;--amber:#d58b19;--red:#d94b4b;--shadow:0 8px 24px rgba(25,48,78,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text)}button,select{font:inherit}.app{display:flex;min-height:100vh}.sidebar{width:248px;background:var(--navy);color:#dce7f5;padding:24px 16px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:5}.brand{display:flex;gap:11px;align-items:center;padding:0 8px 27px;border-bottom:1px solid #29415e}.brandmark{width:39px;height:39px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:17px}.brand strong{display:block;color:white;font-size:14px;letter-spacing:.2px}.brand small{font-size:10px;color:#9fb4cc;letter-spacing:1.1px}.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#7f9ab8;margin:24px 10px 10px}.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;color:#c4d2e2;text-decoration:none;font-size:13px;margin:3px 0;cursor:pointer}.nav a:hover,.nav a.active{background:#24466d;color:#fff}.nav .ico{width:18px;text-align:center;font-size:15px}.sidebar-foot{margin:28px 8px 0;padding:14px;border:1px solid #34506e;border-radius:12px;font-size:11px;color:#a9bdd2;line-height:1.5}.main{margin-left:248px;width:calc(100% - 248px);padding:25px 30px 40px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}.heading h1{margin:5px 0 4px;font-size:25px;letter-spacing:-.5px}.heading p{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;align-items:center;gap:10px}.select,.btn{border:1px solid var(--line);background:white;border-radius:9px;padding:10px 12px;color:var(--text);font-size:12px}.btn{background:var(--blue);border-color:var(--blue);color:white;font-weight:650;cursor:pointer}.btn:hover{filter:brightness(.95)}.avatar{height:36px;width:36px;border-radius:50%;background:#dce8fb;color:#2456a0;display:grid;place-items:center;font-weight:700;font-size:12px}.demo{display:flex;align-items:center;gap:8px;background:#fff8e9;border:1px solid #f4dfb5;color:#8a5b0d;padding:10px 13px;border-radius:9px;font-size:11px;margin-bottom:19px}.dot{width:7px;height:7px;background:var(--amber);border-radius:50%}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:23px 0 12px}.sectionhead h2{font-size:15px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--shadow);min-height:119px}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.kpi-icon{width:29px;height:29px;border-radius:8px;background:#edf3ff;color:var(--blue);display:grid;place-items:center;font-size:14px}.kpi-value{font-size:23px;font-weight:750;letter-spacing:-.6px;margin:11px 0 5px}.kpi-foot{font-size:10px;color:var(--muted)}.up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}.layout2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow);min-width:0}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panel-title h3{font-size:13px;margin:0}.panel-title small{color:var(--muted);font-size:10px}.legend{display:flex;gap:14px;font-size:10px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.chart{height:220px;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.axis{stroke:#e9eef5;stroke-width:1}.axistext{fill:#8a98aa;font-size:10px}.bar1{fill:#2f6fed}.bar2{fill:#a9c2f5}.linepath{fill:none;stroke:#15966a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.scorewrap{display:flex;align-items:center;gap:20px;padding:8px 2px 12px}.scorecircle{width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--green) 0 78%,#eaf0f6 78% 100%);display:grid;place-items:center;flex:none}.scoreinner{width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}.scoreinner b{font-size:27px;display:block}.scoreinner small{font-size:9px;color:var(--muted)}.scoretext b{font-size:13px}.scoretext p{font-size:11px;color:var(--muted);line-height:1.5;margin:6px 0}.progressrow{display:grid;grid-template-columns:105px 1fr 30px;gap:8px;align-items:center;margin:12px 0;font-size:10px;color:#64748b}.track{height:6px;background:#edf1f6;border-radius:8px;overflow:hidden}.fill{height:100%;border-radius:8px;background:var(--blue)}.attention{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.alert{border:1px solid var(--line);border-left:3px solid var(--amber);padding:12px;border-radius:9px;background:#fff}.alert.red{border-left-color:var(--red)}.alert.green{border-left-color:var(--green)}.alert b{font-size:11px;display:block;margin-bottom:5px}.alert p{font-size:10px;color:var(--muted);margin:0;line-height:1.5}.tag{font-size:9px;font-weight:700;border-radius:20px;padding:4px 7px;background:#fff2d8;color:#9a650d;display:inline-block;margin-top:8px}.tag.red{background:#ffeded;color:#b53838}.tag.green{background:#e7f7f0;color:#08794f}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:11px}th{text-align:left;color:#7b899a;font-size:10px;font-weight:600;background:#f8fafd}th,td{padding:11px 9px;border-bottom:1px solid #edf1f5;white-space:nowrap}.status{padding:4px 7px;border-radius:20px;font-size:9px;font-weight:700;background:#e8f7f0;color:#08794f}.status.warn{background:#fff3dc;color:#94600b}.status.bad{background:#ffeded;color:#b53838}.bottomgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}.funnelrow{display:flex;align-items:center;gap:10px;margin:13px 0;font-size:10px}.funnelrow span:first-child{width:95px;color:#64748b}.funneltrack{height:9px;background:#edf1f6;border-radius:9px;flex:1;overflow:hidden}.funneltrack i{display:block;height:100%;background:#4d83ec;border-radius:9px}.funnelrow b{width:25px;text-align:right}.channel{display:grid;grid-template-columns:90px 1fr 45px;align-items:center;gap:9px;font-size:10px;margin:14px 0}.channel .track{height:8px}.channel strong{text-align:right}.footer{margin-top:25px;text-align:center;color:#9aa6b5;font-size:10px}.mobilemenu{display:none}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.layout2,.bottomgrid{grid-template-columns:1fr}.attention{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%;padding:18px 14px 30px}.mobilemenu{display:inline-flex}.topbar{align-items:flex-start}.actions{gap:6px}.actions .select{max-width:115px}.heading h1{font-size:20px}.heading p{font-size:11px}.grid{gap:8px}.kpi{padding:12px;min-height:108px}.kpi-value{font-size:19px}.kpi-top{font-size:10px}.attention{grid-template-columns:1fr}.demo{line-height:1.4}.scorewrap{gap:12px}.scorecircle{width:94px;height:94px}.scoreinner{width:74px;height:74px}.scoreinner b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark">MH</div><div><strong>MISHRA HOME SOLUTION</strong><small>BUSINESS COMMAND CENTRE</small></div></div>
+  <div class="navlabel">Workspace</div>
+  <nav class="nav">
+    <a class="active" data-page="Executive Dashboard"><span class="ico">▦</span>Executive Dashboard</a>
+    <a data-page="Sales & CRM"><span class="ico">◈</span>Sales & CRM</a>
+    <a data-page="Projects & Operations"><span class="ico">▤</span>Projects & Operations</a>
+    <a data-page="Marketing"><span class="ico">◉</span>Marketing</a>
+    <a data-page="Finance"><span class="ico">₹</span>Finance</a>
+    <a data-page="Manpower & HR"><span class="ico">♙</span>Manpower & HR</a>
+    <a data-page="Procurement & Inventory"><span class="ico">▣</span>Procurement & Inventory</a>
+    <a data-page="Customers"><span class="ico">♧</span>Customers</a>
+    <a data-page="Business Efficiency"><span class="ico">⌁</span>Business Efficiency</a>
+  </nav>
+  <div class="navlabel">Intelligence</div>
+  <nav class="nav">
+    <a data-page="AI Business Advisor"><span class="ico">✧</span>AI Business Advisor</a>
+    <a data-page="Reports"><span class="ico">▥</span>Reports</a>
+    <a data-page="Alerts & Notifications"><span class="ico">♢</span>Alerts & Notifications</a>
+    <a data-page="Settings"><span class="ico">⚙</span>Settings</a>
+  </nav>
+  <div class="sidebar-foot"><b style="color:white">Owner workspace</b><br>Illustrative dashboard preview. Connect the database to use live business records and calculations.</div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div class="heading"><button class="btn mobilemenu" id="menuBtn" style="margin-bottom:8px">☰ Menu</button><div class="eyebrow">Mishra Home Solution / Overview</div><h1 id="pageTitle">Executive Dashboard</h1><p>Your business at a glance. Make informed decisions with confidence.</p></div>
+  <div class="actions"><select class="select" id="period"><option>This Month</option><option>Today</option><option>This Week</option><option>Last Month</option><option>This Quarter</option><option>Financial Year</option></select><button class="btn" onclick="alert('Connect your application database to enable quick entry.')">＋ Quick Add</button><div class="avatar">MH</div></div>
+</header>
+<div class="demo"><span class="dot"></span><b>DEMO PREVIEW</b> — All figures and records below are illustrative sample data, not actual Mishra Home Solution financial results.</div>
+<div class="sectionhead"><h2>Business performance</h2><span id="periodLabel">Reporting period: This Month · INR</span></div>
+<section class="grid" id="kpis">
+  <div class="kpi"><div class="kpi-top">Total Revenue <span class="kpi-icon">₹</span></div><div class="kpi-value" data-value="₹18.6L">₹18.6L</div><div class="kpi-foot"><span class="up">↑ 12.8%</span> vs previous month</div></div>
+  <div class="kpi"><div class="kpi-top">Total Expenses <span class="kpi-icon">↗</span></div><div class="kpi-value">₹12.2L</div><div class="kpi-foot"><span class="down">↑ 4.2%</span> vs previous month</div></div>
+  <div class="kpi"><div class="kpi-top">Gross Profit <span class="kpi-icon">◒</span></div><div class="kpi-value">₹7.1L</div><div class="kpi-foot"><span class="up">↑ 9.4%</span> vs previous month</div></div>
+  <div class="kpi"><div class="kpi-top">Net Profit <span class="kpi-icon">⌁</span></div><div class="kpi-value">₹6.4L</div><div class="kpi-foot"><span class="up">↑ 16.1%</span> vs previous month</div></div>
+  <div class="kpi"><div class="kpi-top">Net Profit Margin <span class="kpi-icon">％</span></div><div class="kpi-value">34.4%</div><div class="kpi-foot">Target: 30%</div></div>
+  <div class="kpi"><div class="kpi-top">Cash in Hand / Bank <span class="kpi-icon">▣</span></div><div class="kpi-value">₹8.9L</div><div class="kpi-foot">Cash + bank balance</div></div>
+  <div class="kpi"><div class="kpi-top">Accounts Receivable <span class="kpi-icon">⇢</span></div><div class="kpi-value">₹5.2L</div><div class="kpi-foot"><span class="down">₹1.4L overdue</span> · 8 invoices</div></div>
+  <div class="kpi"><div class="kpi-top">Accounts Payable <span class="kpi-icon">⇠</span></div><div class="kpi-value">₹2.8L</div><div class="kpi-foot">5 vendor bills pending</div></div>
+  <div class="kpi"><div class="kpi-top">Active Projects <span class="kpi-icon">⌂</span></div><div class="kpi-value">10</div><div class="kpi-foot">2 need schedule attention</div></div>
+  <div class="kpi"><div class="kpi-top">Total Leads <span class="kpi-icon">♧</span></div><div class="kpi-value">48</div><div class="kpi-foot">15 qualified this month</div></div>
+  <div class="kpi"><div class="kpi-top">Sales Conversion <span class="kpi-icon">↗</span></div><div class="kpi-value">24.5%</div><div class="kpi-foot"><span class="up">↑ 3.2%</span> vs previous month</div></div>
+  <div class="kpi"><div class="kpi-top">Marketing ROI <span class="kpi-icon">◎</span></div><div class="kpi-value">218%</div><div class="kpi-foot">Attributed revenue basis</div></div>
+</section>
+<div class="sectionhead"><h2>Performance analytics</h2><span>Illustrative monthly data</span></div>
+<div class="layout2">
+ <section class="panel"><div class="panel-title"><h3>Revenue vs expenses</h3><div class="legend"><span><i style="background:#2f6fed"></i>Revenue</span><span><i style="background:#a9c2f5"></i>Expenses</span></div></div>
+ <div class="chart"><svg viewBox="0 0 620 220" role="img" aria-label="Revenue and expenses bar chart">
+  <line class="axis" x1="42" y1="20" x2="610" y2="20"/><line class="axis" x1="42" y1="65" x2="610" y2="65"/><line class="axis" x1="42" y1="110" x2="610" y2="110"/><line class="axis" x1="42" y1="155" x2="610" y2="155"/><line class="axis" x1="42" y1="200" x2="610" y2="200"/>
+  <g class="axistext"><text x="4" y="204">0</text><text x="4" y="159">5L</text><text x="4" y="114">10L</text><text x="4" y="69">15L</text><text x="4" y="24">20L</text></g>
+  <g><rect class="bar1" x="75" y="90" width="19" height="110" rx="3"/><rect class="bar2" x="98" y="125" width="19" height="75" rx="3"/><rect class="bar1" x="160" y="75" width="19" height="125" rx="3"/><rect class="bar2" x="183" y="115" width="19" height="85" rx="3"/><rect class="bar1" x="245" y="58" width="19" height="142" rx="3"/><rect class="bar2" x="268" y="105" width="19" height="95" rx="3"/><rect class="bar1" x="330" y="67" width="19" height="133" rx="3"/><rect class="bar2" x="353" y="110" width="19" height="90" rx="3"/><rect class="bar1" x="415" y="45" width="19" height="155" rx="3"/><rect class="bar2" x="438" y="96" width="19" height="104" rx="3"/><rect class="bar1" x="500" y="33" width="19" height="167" rx="3"/><rect class="bar2" x="523" y="90" width="19" height="110" rx="3"/></g>
+  <g class="axistext" text-anchor="middle"><text x="96" y="216">Jul</text><text x="181" y="216">Aug</text><text x="266" y="216">Sep</text><text x="351" y="216">Oct</text><text x="436" y="216">Nov</text><text x="521" y="216">Dec</text></g>
+ </svg></div></section>
+ <section class="panel"><div class="panel-title"><h3>Business health score</h3><small>Weighted score · /100</small></div>
+  <div class="scorewrap"><div class="scorecircle"><div class="scoreinner"><div><b>78</b><small>GOOD</small></div></div></div><div class="scoretext"><b>Business is performing well</b><p>Profitability and sales are positive. Focus on overdue collections and project schedule adherence.</p></div></div>
+  <div class="progressrow"><span>Financial · 25%</span><div class="track"><div class="fill" style="width:82%"></div></div><b>82</b></div>
+  <div class="progressrow"><span>Sales · 20%</span><div class="track"><div class="fill" style="width:85%"></div></div><b>85</b></div>
+  <div class="progressrow"><span>Operations · 20%</span><div class="track"><div class="fill" style="width:68%;background:#d58b19"></div></div><b>68</b></div>
+  <div class="progressrow"><span>Marketing · 10%</span><div class="track"><div class="fill" style="width:79%"></div></div><b>79</b></div>
+  <div class="progressrow"><span>Manpower · 15%</span><div class="track"><div class="fill" style="width:74%"></div></div><b>74</b></div>
+  <div class="progressrow"><span>Customer · 10%</span><div class="track"><div class="fill" style="width:76%"></div></div><b>76</b></div>
+ </section>
+</div>
+<div class="sectionhead"><h2>Owner's attention required</h2><span>Priority items to review</span></div>
+<section class="attention">
+ <div class="alert red"><b>2 projects behind schedule</b><p>Lake View Residence and Green Park Renovation are below planned progress.</p><span class="tag red">High priority</span></div>
+ <div class="alert"><b>Overdue customer payments</b><p>₹1.4L outstanding across 8 invoices. Follow up with customers this week.</p><span class="tag">Collections</span></div>
+ <div class="alert"><b>Marketing campaign ROI declining</b><p>Social campaign cost per lead increased compared with the prior month.</p><span class="tag">Review campaign</span></div>
+</section>
+<div class="bottomgrid">
+ <section class="panel"><div class="panel-title"><h3>Project performance</h3><small>Active projects · sample records</small></div><div class="tablewrap"><table><thead><tr><th>PROJECT</th><th>PROGRESS</th><th>BUDGET</th><th>STATUS</th></tr></thead><tbody>
+ <tr><td>Lake View Residence</td><td>62%</td><td>₹8.5L</td><td><span class="status bad">Delayed</span></td></tr>
+ <tr><td>Green Park Renovation</td><td>48%</td><td>₹6.2L</td><td><span class="status warn">At risk</span></td></tr>
+ <tr><td>Anna Nagar Interiors</td><td>86%</td><td>₹4.8L</td><td><span class="status">On track</span></td></tr>
+ <tr><td>OMR Office Fit-out</td><td>35%</td><td>₹12.0L</td><td><span class="status">On track</span></td></tr>
+ </tbody></table></div></section>
+ <section class="panel"><div class="panel-title"><h3>Lead conversion funnel</h3><small>This month</small></div>
+  <div class="funnelrow"><span>New leads</span><div class="funneltrack"><i style="width:100%"></i></div><b>48</b></div>
+  <div class="funnelrow"><span>Contacted</span><div class="funneltrack"><i style="width:77%"></i></div><b>37</b></div>
+  <div class="funnelrow"><span>Qualified</span><div class="funneltrack"><i style="width:52%"></i></div><b>25</b></div>
+  <div class="funnelrow"><span>Quotation sent</span><div class="funneltrack"><i style="width:35%"></i></div><b>17</b></div>
+  <div class="funnelrow"><span>Won</span><div class="funneltrack"><i style="width:23%"></i></div><b>11</b></div>
+ </section>
+</div>
+<div class="bottomgrid">
+ <section class="panel"><div class="panel-title"><h3>Marketing channel ROI</h3><small>Attributed return · sample</small></div>
+  <div class="channel"><span>Google Ads</span><div class="track"><div class="fill" style="width:88%"></div></div><strong>285%</strong></div>
+  <div class="channel"><span>Referrals</span><div class="track"><div class="fill" style="width:72%"></div></div><strong>240%</strong></div>
+  <div class="channel"><span>Instagram</span><div class="track"><div class="fill" style="width:55%"></div></div><strong>182%</strong></div>
+  <div class="channel"><span>Facebook Ads</span><div class="track"><div class="fill" style="width:38%;background:#d58b19"></div></div><strong>125%</strong></div>
+ </section>
+ <section class="panel"><div class="panel-title"><h3>Quick actions</h3><small>Common workflows</small></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+   <button class="btn" onclick="quick('Lead')">＋ Add Lead</button><button class="btn" onclick="quick('Quotation')">＋ Create Quotation</button>
+   <button class="select" onclick="quick('Project')">＋ Create Project</button><button class="select" onclick="quick('Expense')">＋ Record Expense</button>
+   <button class="select" onclick="quick('Employee')">＋ Add Employee</button><button class="select" onclick="quick('Payment')">＋ Record Payment</button>
+  </div>
+  <p style="font-size:10px;color:var(--muted);line-height:1.5;margin:13px 0 0">Quick actions are preview-only. Connect forms, authentication and database workflows to enable real record creation.</p>
+ </section>
+</div>
+<div class="footer">Mishra Business Intelligence & Management Command Centre · Dashboard UI preview · Sample data only</div>
+</main></div>
+<script>
+const side=document.getElementById('sidebar');
+document.getElementById('menuBtn').addEventListener('click',()=>side.classList.toggle('open'));
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{
+ document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');
+ document.getElementById('pageTitle').textContent=a.dataset.page;
+ if(a.dataset.page!=='Executive Dashboard') alert(a.dataset.page+' module is represented in the navigation preview. Its full pages and database workflows need implementation.');
+ side.classList.remove('open');
+}));
+document.getElementById('period').addEventListener('change',e=>{
+ document.getElementById('periodLabel').textContent='Reporting period: '+e.target.value+' · INR';
+});
+function quick(type){alert('Preview action: '+type+'. Connect the relevant form and database table to enable this workflow.');}
+</script>
+</body>
+</html>
